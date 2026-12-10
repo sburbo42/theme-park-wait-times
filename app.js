@@ -6,6 +6,8 @@ let currentSort = "default";
 const filters = document.getElementById("filters");
 const sortSelect = document.getElementById("sort");
 const rideList = document.getElementById("ride-list");
+const planList = document.getElementById("plan-list");
+const planTotal = document.getElementById("plan-total");
 
 filters.addEventListener("click", (event) => {
   const button = event.target.closest(".filter-button");
@@ -31,12 +33,11 @@ rideList.addEventListener("click", (event) => {
   if (!button) return;
 
   const id = Number(button.dataset.id);
-  
   const ride = allRides.find((ride) => ride.id === id);
 
   if (ride && !plan.includes(ride)) {
     plan.push(ride);
-    console.log(`Added ${ride.name} to your plan.`);
+    renderPlan();
   }
 });
 
@@ -82,4 +83,20 @@ function updateDisplay() {
   rides = [...openRides, ...closedRides];
 
   renderRides(rides);
+}
+
+function renderPlan() {
+    planList.innerHTML = plan
+        .map(
+            (ride) => `
+                <li class="plan-item">
+                    <h3>${ride.name}</h3>
+                    <p class="wait-time">Wait Time: ${ride.wait} minutes</p>
+                </li>
+            `
+        )
+        .join("");
+
+        const total = plan.reduce((sum, ride) => sum + ride.wait, 0);
+        planTotal.textContent = total;
 }
