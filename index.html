@@ -15,7 +15,7 @@
     <main>
       <div id="filters" aria-label="Filter rides by land">
         <span>Filter by Land:</span>
-        <button data-land="All" class="filter-button">All</button>
+        <button data-land="All" class="filter-button active">All</button>
         <button data-land="Starlight Galaxy" class="filter-button">
           Starlight Galaxy
         </button>
@@ -38,6 +38,12 @@
       </select>
 
       <div id="ride-list"></div>
+
+      <section id="plan">
+        <h2>My Plan</h2>
+        <ul id="plan-list"></ul>
+        <p>Total Wait: <span id="plan-total">0</span> minutes</p>
+      </section>
     </main>
 
     <script src="app.js"></script>

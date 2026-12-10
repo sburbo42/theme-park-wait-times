@@ -41,6 +41,7 @@ function renderRides(rides) {
                 <p>Land: ${ride.land}</p>
                 <p>Type: ${ride.type}</p>
                 <p class="wait-time">Wait Time: ${ride.open ? `${ride.wait} minutes` : "Closed"}</p>
+                <button class="add-button" data-id="${ride.id}">Add to Plan</button>
             </div>
         `,
     )
