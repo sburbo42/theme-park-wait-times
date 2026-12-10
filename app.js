@@ -1,30 +1,34 @@
 let allRides = [];
+let currentLand = "All";
+let currentSort = "default";
 
 const filters = document.getElementById("filters");
+const sortSelect = document.getElementById("sort");
 
 filters.addEventListener("click", (event) => {
-    const button = event.target.closest(".filter-button");
-    if (!button) return;
+  const button = event.target.closest(".filter-button");
+  if (!button) return;
 
-    document.querySelector(".filter-button.active")?.classList.remove("active");
-    button.classList.add("active");
+  document.querySelector(".filter-button.active")?.classList.remove("active");
+  button.classList.add("active");
 
-    const land = button.dataset.land;
+  const land = button.dataset.land;
 
-    if (land === "All") {
-        renderRides(allRides);
-    }
-    else {
-        const filteredRides = allRides.filter((ride) => ride.land === land);
-        renderRides(filteredRides);
-    }
+  currentLand = land;
+  updateDisplay();
+});
+
+sortSelect.addEventListener("change", (event) => {
+  const sortValue = event.target.value;
+  currentSort = sortValue;
+  updateDisplay();
 });
 
 fetch("rides.json")
   .then((response) => response.json())
   .then((rides) => {
     allRides = rides;
-    renderRides(rides);
+    updateDisplay();
   });
 
 function renderRides(rides) {
@@ -41,4 +45,26 @@ function renderRides(rides) {
         `,
     )
     .join("");
+}
+
+function updateDisplay() {
+  let rides = [...allRides];
+
+  if (currentLand !== "All") {
+    rides = rides.filter((ride) => ride.land === currentLand);
+  }
+
+  const openRides = rides.filter((ride) => ride.open);
+  const closedRides = rides.filter((ride) => !ride.open);
+
+  if (currentSort === "shortest") {
+    openRides.sort((a, b) => a.wait - b.wait);
+  } 
+  else if (currentSort === "longest") {
+    openRides.sort((a, b) => b.wait - a.wait);
+  }
+
+  rides = [...openRides, ...closedRides];
+
+  renderRides(rides);
 }
