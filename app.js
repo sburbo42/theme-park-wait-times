@@ -37,6 +37,7 @@ rideList.addEventListener("click", (event) => {
 
   if (ride && !plan.includes(ride)) {
     plan.push(ride);
+    savePlan();
     renderPlan();
   }
 });
@@ -47,6 +48,7 @@ planList.addEventListener("click", (event) => {
 
   const id = Number(button.dataset.id);
   plan = plan.filter((ride) => ride.id !== id);
+  savePlan();
   renderPlan();
 });
 
@@ -118,4 +120,9 @@ function renderPlan() {
 
   const total = plan.reduce((sum, ride) => sum + ride.wait, 0);
   planTotal.textContent = total;
+}
+
+function savePlan() {
+    const ids = plan.map(ride => ride.id);
+    localStorage.setItem("luminaPlan", JSON.stringify(ids));
 }
