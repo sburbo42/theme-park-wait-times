@@ -56,6 +56,10 @@ fetch("rides.json")
   .then((response) => response.json())
   .then((rides) => {
     allRides = rides;
+
+    const savedIds = JSON.parse(localStorage.getItem("luminaPlan")) || [];
+    plan = savedIds.map((id) => allRides.find((ride) => ride.id === id)).filter(Boolean);
+    
     updateDisplay();
     renderPlan();
   });
