@@ -55,6 +55,7 @@ fetch("rides.json")
   .then((rides) => {
     allRides = rides;
     updateDisplay();
+    renderPlan();
   });
 
 function renderRides(rides) {
@@ -95,6 +96,12 @@ function updateDisplay() {
 }
 
 function renderPlan() {
+  if (plan.length === 0) {
+    planList.innerHTML = "<li class='plan-empty'>No rides yet. Click Add to Plan to start your day!</li>";
+    planTotal.textContent = 0;
+    return;
+  }
+
   planList.innerHTML = plan
     .map(
       (ride) => `

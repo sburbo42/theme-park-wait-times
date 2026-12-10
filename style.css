@@ -155,6 +155,18 @@ h1 {
     align-items: center;
 }
 
+#plan-total {
+    color: var(--lime);
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.plan-empty {
+    color: var(--closed);
+    font-style: italic;
+    padding: 10px;
+}
+
 .remove-button {
     background: transparent;
     color: var(--closed);
