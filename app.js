@@ -60,8 +60,7 @@ function updateDisplay() {
 
   if (currentSort === "shortest") {
     openRides.sort((a, b) => a.wait - b.wait);
-  } 
-  else if (currentSort === "longest") {
+  } else if (currentSort === "longest") {
     openRides.sort((a, b) => b.wait - a.wait);
   }
 
