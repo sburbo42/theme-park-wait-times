@@ -6,6 +6,9 @@ filters.addEventListener("click", (event) => {
     const button = event.target.closest(".filter-button");
     if (!button) return;
 
+    document.querySelector(".filter-button.active")?.classList.remove("active");
+    button.classList.add("active");
+
     const land = button.dataset.land;
 
     if (land === "All") {
