@@ -149,3 +149,29 @@ h1 {
     margin: 0;
     font-size: 1rem;
 }
+
+.plan-actions {
+    display: flex;
+    align-items: center;
+}
+
+.remove-button {
+    background: transparent;
+    color: var(--closed);
+    border: 1px solid var(--closed);
+    border-radius: 4px;
+    padding: 4px 10px;
+    margin-left: 12px;
+    font-family: inherit;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.remove-button:hover,
+.remove-button:focus-visible {
+    background-color: var(--closed);
+    color: var(--purple);
+    outline: none;
+}
+

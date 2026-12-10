@@ -42,12 +42,12 @@ rideList.addEventListener("click", (event) => {
 });
 
 planList.addEventListener("click", (event) => {
-    const button = event.target.closest(".remove-button");
-    if (!button) return;
+  const button = event.target.closest(".remove-button");
+  if (!button) return;
 
-    const id = Number(button.dataset.id);
-    plan = plan.filter((ride) => ride.id !== id);
-    renderPlan();
+  const id = Number(button.dataset.id);
+  plan = plan.filter((ride) => ride.id !== id);
+  renderPlan();
 });
 
 fetch("rides.json")
@@ -95,18 +95,20 @@ function updateDisplay() {
 }
 
 function renderPlan() {
-    planList.innerHTML = plan
-        .map(
-            (ride) => `
-                <li class="plan-item">
-                    <h3>${ride.name}</h3>
-                    <p class="wait-time">Wait Time: ${ride.wait} minutes</p>
-                    <button class="remove-button" data-id="${ride.id}">Remove</button>
-                </li>
-            `
-        )
-        .join("");
+  planList.innerHTML = plan
+    .map(
+      (ride) => `
+        <li class="plan-item">
+            <h3>${ride.name}</h3>
+            <div class="plan-actions">
+                <p class="wait-time">${ride.wait} min</p>
+                <button class="remove-button" data-id="${ride.id}">Remove</button>
+            </div>
+        </li>
+            `,
+    )
+    .join("");
 
-        const total = plan.reduce((sum, ride) => sum + ride.wait, 0);
-        planTotal.textContent = total;
+  const total = plan.reduce((sum, ride) => sum + ride.wait, 0);
+  planTotal.textContent = total;
 }
