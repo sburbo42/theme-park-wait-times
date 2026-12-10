@@ -1,0 +1,55 @@
+:root {
+    --purple: #3C1642;
+    --teal: #086375;
+    --aqua: #1DD3B0;
+    --lime: #AFFC41;
+    --text: #F5F0F7;
+    --closed: #B79CC0;
+}
+
+#ride-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+}
+
+body {
+    background-color: var(--purple);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    text-align: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+h1 {
+    background-color: var(--teal);
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+}
+
+.ride-card {
+    background-color: var(--teal);
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+    transition: box-shadow 0.2s ease;
+}
+
+.ride-card:hover {
+    box-shadow: 0 0 16px var(--aqua);
+}
+
+.wait-time {
+    color: var(--lime);
+}
+
+.closed {
+    opacity: 0.75;
+}
+
+.closed, .closed .wait-time {
+    color: var(--closed);
+}

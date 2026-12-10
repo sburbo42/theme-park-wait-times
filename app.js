@@ -4,11 +4,11 @@ fetch("rides.json")
         const rideList = document.getElementById("ride-list");
 
         rideList.innerHTML = rides.map(ride => `
-            <div class="ride-card">
+            <div class="ride-card ${ride.open ? "" : "closed"}">
                 <h2>${ride.name}</h2>
                 <p>Land: ${ride.land}</p>
                 <p>Type: ${ride.type}</p>
-                <p>Wait Time: ${ride.open ? `${ride.wait} minutes` : "Closed"}</p>
+                <p class="wait-time">Wait Time: ${ride.open ? `${ride.wait} minutes` : "Closed"}</p>
             </div>
         `).join("");
     });
