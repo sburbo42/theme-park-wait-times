@@ -1,0 +1,14 @@
+[
+  { "id": 1, "name": "Comet Coaster", "land": "Starlight Galaxy", "type": "Thrill", "wait": 65, "minHeight": 48, "open": true },
+  { "id": 2, "name": "Rocket Spinners", "land": "Starlight Galaxy", "type": "Family", "wait": 25, "minHeight": 0, "open": true },
+  { "id": 3, "name": "Nebula Drop", "land": "Starlight Galaxy", "type": "Thrill", "wait": 50, "minHeight": 44, "open": false },
+  { "id": 4, "name": "Pirate Cove Splash", "land": "Treasure Harbor", "type": "Thrill", "wait": 40, "minHeight": 40, "open": true },
+  { "id": 5, "name": "Seashell Carousel", "land": "Treasure Harbor", "type": "Kids", "wait": 10, "minHeight": 0, "open": true },
+  { "id": 6, "name": "Lighthouse Lookout", "land": "Treasure Harbor", "type": "Family", "wait": 15, "minHeight": 0, "open": true },
+  { "id": 7, "name": "Enchanted Forest Flight", "land": "Fairytale Woods", "type": "Family", "wait": 35, "minHeight": 32, "open": true },
+  { "id": 8, "name": "Teacup Twirl", "land": "Fairytale Woods", "type": "Kids", "wait": 20, "minHeight": 0, "open": true },
+  { "id": 9, "name": "Dragon's Den Coaster", "land": "Fairytale Woods", "type": "Thrill", "wait": 80, "minHeight": 46, "open": true },
+  { "id": 10, "name": "Mine Cart Mayhem", "land": "Frontier Town", "type": "Thrill", "wait": 55, "minHeight": 42, "open": true },
+  { "id": 11, "name": "Riverboat Ramble", "land": "Frontier Town", "type": "Family", "wait": 5, "minHeight": 0, "open": true },
+  { "id": 12, "name": "Pony Express Junior", "land": "Frontier Town", "type": "Kids", "wait": 15, "minHeight": 36, "open": false }
+]
