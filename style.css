@@ -48,6 +48,7 @@ h1 {
     color 0.2s ease,
     box-shadow 0.2s ease;
   font-family: inherit;
+  font-size: 1rem;
 }
 
 .filter-button:hover {
@@ -66,6 +67,8 @@ h1 {
   font-weight: bold;
   cursor: pointer;
   transition: background-color 0.2s ease;
+  margin-top: auto;
+  align-self: center;
 }
 
 .add-button:hover,
@@ -99,6 +102,8 @@ h1 {
   padding: 20px;
   text-align: center;
   transition: box-shadow 0.2s ease;
+  display: flex;
+  flex-direction: column;
 }
 
 .ride-card:hover {
@@ -119,71 +124,80 @@ h1 {
 }
 
 #plan {
-    background-color: var(--teal);
-    border-radius: 8px;
-    padding: 20px;
-    margin-top: 30px;
-    max-width: 500px;
-    margin-left: auto;
-    margin-right: auto;
+  background-color: var(--teal);
+  border-radius: 8px;
+  padding: 20px;
+  margin-top: 30px;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 #plan-list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
+  list-style: none;
+  padding: 0;
+  margin: 0;
 }
 
 .plan-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background-color: var(--purple);
-    border-radius: 6px;
-    padding: 10px 14px;
-    margin-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--purple);
+  border-radius: 6px;
+  padding: 10px 14px;
+  margin-bottom: 8px;
 }
 
 .plan-item h3,
 .plan-item p {
-    margin: 0;
-    font-size: 1rem;
+  margin: 0;
+  font-size: 1rem;
 }
 
 .plan-actions {
-    display: flex;
-    align-items: center;
+  display: flex;
+  align-items: center;
 }
 
 #plan-total {
-    color: var(--lime);
-    font-weight: bold;
-    font-size: 1.2rem;
+  color: var(--lime);
+  font-weight: bold;
+  font-size: 1.2rem;
 }
 
 .plan-empty {
-    color: var(--closed);
-    font-style: italic;
-    padding: 10px;
+  color: var(--closed);
+  font-style: italic;
+  padding: 10px;
 }
 
 .remove-button {
-    background: transparent;
-    color: var(--closed);
-    border: 1px solid var(--closed);
-    border-radius: 4px;
-    padding: 4px 10px;
-    margin-left: 12px;
-    font-family: inherit;
-    font-size: 0.85rem;
-    cursor: pointer;
-    transition: background-color 0.2s ease, color 0.2s ease;
+  background: transparent;
+  color: var(--closed);
+  border: 1px solid var(--closed);
+  border-radius: 4px;
+  padding: 4px 10px;
+  margin-left: 12px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
 }
 
 .remove-button:hover,
 .remove-button:focus-visible {
-    background-color: var(--closed);
-    color: var(--purple);
-    outline: none;
+  background-color: var(--closed);
+  color: var(--purple);
+  outline: none;
 }
 
+.ride-card p {
+  margin: 6px 0;
+}
+
+.ride-card .wait-time {
+    margin-bottom: 12px;
+}
