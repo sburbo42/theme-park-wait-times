@@ -41,6 +41,15 @@ rideList.addEventListener("click", (event) => {
   }
 });
 
+planList.addEventListener("click", (event) => {
+    const button = event.target.closest(".remove-button");
+    if (!button) return;
+
+    const id = Number(button.dataset.id);
+    plan = plan.filter((ride) => ride.id !== id);
+    renderPlan();
+});
+
 fetch("rides.json")
   .then((response) => response.json())
   .then((rides) => {
@@ -92,6 +101,7 @@ function renderPlan() {
                 <li class="plan-item">
                     <h3>${ride.name}</h3>
                     <p class="wait-time">Wait Time: ${ride.wait} minutes</p>
+                    <button class="remove-button" data-id="${ride.id}">Remove</button>
                 </li>
             `
         )
