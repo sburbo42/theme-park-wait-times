@@ -1,5 +1,14 @@
 fetch("rides.json")
     .then(response => response.json())
     .then(rides => {
-        console.log(rides);
+        const rideList = document.getElementById("ride-list");
+
+        rideList.innerHTML = rides.map(ride => `
+            <div class="ride-card">
+                <h2>${ride.name}</h2>
+                <p>Land: ${ride.land}</p>
+                <p>Type: ${ride.type}</p>
+                <p>Wait Time: ${ride.open ? `${ride.wait} minutes` : "Closed"}</p>
+            </div>
+        `).join("");
     });
