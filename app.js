@@ -1,9 +1,11 @@
 let allRides = [];
+let plan = [];
 let currentLand = "All";
 let currentSort = "default";
 
 const filters = document.getElementById("filters");
 const sortSelect = document.getElementById("sort");
+const rideList = document.getElementById("ride-list");
 
 filters.addEventListener("click", (event) => {
   const button = event.target.closest(".filter-button");
@@ -24,6 +26,20 @@ sortSelect.addEventListener("change", (event) => {
   updateDisplay();
 });
 
+rideList.addEventListener("click", (event) => {
+  const button = event.target.closest(".add-button");
+  if (!button) return;
+
+  const id = Number(button.dataset.id);
+  
+  const ride = allRides.find((ride) => ride.id === id);
+
+  if (ride && !plan.includes(ride)) {
+    plan.push(ride);
+    console.log(`Added ${ride.name} to your plan.`);
+  }
+});
+
 fetch("rides.json")
   .then((response) => response.json())
   .then((rides) => {
@@ -32,7 +48,6 @@ fetch("rides.json")
   });
 
 function renderRides(rides) {
-  const rideList = document.getElementById("ride-list");
   rideList.innerHTML = rides
     .map(
       (ride) => `
@@ -41,7 +56,7 @@ function renderRides(rides) {
                 <p>Land: ${ride.land}</p>
                 <p>Type: ${ride.type}</p>
                 <p class="wait-time">Wait Time: ${ride.open ? `${ride.wait} minutes` : "Closed"}</p>
-                <button class="add-button" data-id="${ride.id}">Add to Plan</button>
+                ${ride.open ? `<button class="add-button" data-id="${ride.id}">Add to Plan</button>` : ""}
             </div>
         `,
     )
